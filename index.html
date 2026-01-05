@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>To Divaaaaa💖</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital@1&family=Poppins:wght@300;400;600&display=swap');
+
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at top, #ffe1ef, #ffb6c1);
+  font-family: 'Poppins', sans-serif;
+}
+
+/* 🌸 BUNGA BERPUTAR */
+.flower {
+  position: absolute;
+  opacity: 0.22;
+  pointer-events: none;
+  animation: spin linear infinite;
+}
+
+.flower.tiny { font-size: 18px; animation-duration: 14s; }
+.flower.small { font-size: 26px; animation-duration: 20s; }
+.flower.medium { font-size: 42px; animation-duration: 28s; }
+.flower.big { font-size: 64px; animation-duration: 40s; }
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 🌼 KELopak JATUH */
+.petal {
+  position: absolute;
+  top: -20px;
+  font-size: 18px;
+  opacity: 0.55;
+  pointer-events: none;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% { opacity: 0.6; }
+  100% {
+    transform: translateX(120px) translateY(130vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* 💖 CARD */
+.container {
+  background: rgba(255,255,255,0.97);
+  width: 480px;
+  max-width: 90%;
+  padding: 45px;
+  border-radius: 32px;
+  text-align: center;
+  z-index: 5;
+  animation: glow 3s ease-in-out infinite alternate;
+  box-shadow:
+    0 0 25px rgba(255,105,180,0.35),
+    0 20px 55px rgba(255,105,180,0.45);
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 18px rgba(255,105,180,0.3); }
+  to { box-shadow: 0 0 38px rgba(255,105,180,0.6); }
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  color: #ff4f9a;
+  margin-bottom: 25px;
+  font-size: 28px;
+}
+
+#text {
+  min-height: 160px;
+  font-size: 19px;
+  color: #c2185b;
+  line-height: 1.9;
+  margin-bottom: 30px;
+}
+
+button {
+  background: linear-gradient(135deg, #ff69b4, #ff85c2);
+  border: none;
+  padding: 14px 34px;
+  color: white;
+  font-size: 17px;
+  border-radius: 30px;
+  cursor: pointer;
+  margin: 6px;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.08);
+  background: linear-gradient(135deg, #ff1493, #ff69b4);
+}
+
+.answer { display: none; }
+
+/* 💖 HEART FLOAT */
+.heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 18px;
+  animation: float 6s linear infinite;
+  color: #ff69b4;
+  pointer-events: none;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-130vh) scale(1.6); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🌸 BUNGA STATIS BANYAK -->
+<div class="flower big" style="top:5%; left:3%;">🌸</div>
+<div class="flower medium" style="top:20%; left:12%;">🌷</div>
+<div class="flower small" style="top:40%; left:5%;">🌼</div>
+<div class="flower medium" style="bottom:10%; left:8%;">🌺</div>
+
+<div class="flower big" style="top:8%; right:4%;">🌺</div>
+<div class="flower medium" style="top:35%; right:8%;">🌸</div>
+<div class="flower small" style="top:60%; right:5%;">🌷</div>
+<div class="flower medium" style="bottom:12%; right:10%;">🌼</div>
+
+<div class="flower tiny" style="top:75%; left:45%;">🌸</div>
+<div class="flower tiny" style="top:15%; left:55%;">🌷</div>
+
+<div class="container">
+  <h1>💖 For You</h1>
+  <div id="text"></div>
+
+  <button id="nextBtn" onclick="handleButton()">Open 💌</button>
+
+  <div class="answer" id="answerBox">
+    <button onclick="yes()">Ya 💖</button>
+    <button onclick="no()">Tidak 🙈</button>
+  </div>
+</div>
+
+<script>
+const messages = [
+  "Hai Dippppp 🌸", 
+  "Aku ngga tau sejak kapan perasaan ini muncul...", 
+  "Dari awal kita ketemu aku ngga berekspetasi kalo kita bakal sedekat ini sampai sekarang 💭", 
+  "Setelah kita ketemu waktu itu, aku jadi sering main sama kamu dan kita saling menyapa wkwkwk, itu hal yang menurut aku lucu bisa ketemu sama dippppp", 
+  "Setiap hari kita sering main bareng, lama-lama aku mulai nyaman dan muncul perasaan ke kamu dippppp", 
+  "Entah kenapa aku punya perasaan sayangg ke kamu, dan aku rasa kamu adalah cewe yang cocok sama aku", 
+  "Dari beberapa bulan kemarin aku sempat berniat untuk sendiri dan berproses semuanya sendiri,", 
+  "Tapi....", 
+  "Setelah ketemu sama dippppp, dan aku mencoba menilai kamu dari semuanya, menurut aku kamu cocok sama aku....", 
+  "Kalo kamu mau tau.....", 
+  "Aku orangnya tuhh suka bercanda....", 
+  "Suka main game....", 
+  "Ngga mau diatur yang terlalu over....", 
+  "Mau mencoba berproses sama dippppp", 
+  "Kangen dippppp everyday wkwkwkw", 
+  "Suka dippppp udah jelas....", 
+  "Itulah aku.....", 
+  "Tapi....", 
+  "Aku ngga tau, gimana perasaan dippppp ke aku dari kita awal bertemu dan sampai kita sedekat ini.....", 
+  "Dan baru kali ini, aku suka cewe secara terang terangan gini wkwkwk", 
+  "Mungkin karena aku nyaman, satu frekuensi sama dippppp mungkin?....", 
+  "Dari mulai aku manggil kamu dengan sebutan 'maniess' sampai dengan sebutan 'sayang', dan dippppp juga manggil sebaliknya ke aku.....", 
+  "Aku pikir kayaknya dippppp juga suka sama aku (ya walaupun kepedean ya dippppp maaf hehehe).....", 
+  "Setelah sekian lama, aku berpikir buat ungkapin semuanya ke kamu....", 
+  "kalo aku suka banget sama dippppp....", 
+  "Sayangg....", 
+  "Dan cintaa sama dippppp💖", 
+  "Hari ini aku mencoba berani untuk ungkapin perasaan aku ke kamu dippppp....", 
+  "Apakah dippppp mau jadi pacar aku?💍💖"
+];
+
+let index = -1;
+let charIndex = 0;
+let interval;
+let firstOpen = true;
+
+function typeText(text, callback) {
+  const el = document.getElementById("text");
+  el.innerHTML = "";
+  charIndex = 0;
+  clearInterval(interval);
+
+  interval = setInterval(() => {
+    if (charIndex < text.length) {
+      el.innerHTML += text.charAt(charIndex);
+      charIndex++;
+    } else {
+      clearInterval(interval);
+      if (callback) callback();
+    }
+  }, 40);
+}
+
+function handleButton() {
+  index++;
+  typeText(messages[index], () => {
+    if (firstOpen) {
+      document.getElementById("nextBtn").innerText = "Next 💕";
+      firstOpen = false;
+    }
+    if (index === messages.length - 1) {
+      document.getElementById("nextBtn").style.display = "none";
+      document.getElementById("answerBox").style.display = "block";
+    }
+  });
+}
+
+const phone = "6282137322365";
+
+function yes() {
+  const message = encodeURIComponent(
+    "Aku mau jadi pacar kamu💖"
+  );
+  window.location.href = `https://wa.me/${phone}?text=${message}`;
+}
+
+function no() {
+  const message = encodeURIComponent(
+    "Maaf, aku belum bisa😔"
+  );
+  window.location.href = `https://wa.me/${phone}?text=${message}`;
+}
+
+/* 💖 Heart */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (14 + Math.random() * 20) + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 300);
+
+/* 🌼 Petal */
+function createPetal() {
+  const petal = document.createElement("div");
+  petal.className = "petal";
+  petal.innerHTML = "🌸";
+  petal.style.left = Math.random() * 100 + "vw";
+  petal.style.animationDuration = (8 + Math.random() * 6) + "s";
+  document.body.appendChild(petal);
+  setTimeout(() => petal.remove(), 12000);
+}
+setInterval(createPetal, 700);
+
+/* 🌷 RANDOM FLOWER EXTRA */
+function randomFlower() {
+  const flowers = ["🌸","🌷","🌼","🌺"];
+  const f = document.createElement("div");
+  f.className = "flower tiny";
+  f.innerHTML = flowers[Math.floor(Math.random()*flowers.length)];
+  f.style.top = Math.random()*100 + "vh";
+  f.style.left = Math.random()*100 + "vw";
+  f.style.animationDuration = (15 + Math.random()*20) + "s";
+  document.body.appendChild(f);
+  setTimeout(() => f.remove(), 20000);
+}
+setInterval(randomFlower, 1500);
+</script>
+
+</body>
+</html>
